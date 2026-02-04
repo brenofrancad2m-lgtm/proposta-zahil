@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Estruturação CRM - Zahil Vinhos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vinho: #722F37;
+            --vinho-escuro: #4a1f24;
+            --vinho-claro: #8f3d47;
+            --preto: #000000;
+            --cinza-escuro: #0a0a0a;
+            --cinza-medio: #1a1a1a;
+            --cinza-claro: #2a2a2a;
+            --branco: #ffffff;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--branco);
+            background-color: var(--preto);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--cinza-escuro) 0%, var(--preto) 100%);
+            padding: 40px 0;
+            border-bottom: 3px solid var(--vinho);
+            position: relative;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(135deg, var(--vinho) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--branco);
+            opacity: 0.9;
+        }
+
+        /* Main Navigation Grid */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .nav-card {
+            background: linear-gradient(135deg, var(--cinza-medio) 0%, var(--cinza-escuro) 100%);
+            border: 2px solid var(--cinza-claro);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(114, 47, 55, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-card:hover::before {
+            left: 100%;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--vinho);
+            box-shadow: 0 20px 40px rgba(114, 47, 55, 0.5);
+        }
+
+        .nav-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            fill: var(--vinho);
+            transition: all 0.3s;
+        }
+
+        .nav-card:hover .nav-icon {
+            fill: var(--gold);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .nav-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--branco);
+        }
+
+        .nav-card p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Content Sections - Hidden by default */
+        .content-section {
+            display: none;
+            padding: 60px 0;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: var(--vinho);
+            color: var(--branco);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 40px;
+        }
+
+        .back-button:hover {
+            background: var(--vinho-claro);
+            transform: translateX(-5px);
+        }
+
+        .back-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--branco);
+        }
+
+        h2 {
+            color: var(--branco);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--vinho);
+            background: linear-gradient(90deg, var(--vinho) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h3 {
+            color: var(--vinho-claro);
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+        }
+
+        h4 {
+            color: var(--branco);
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .card {
+            background: var(--cinza-medio);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--vinho);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--cinza-escuro) 0%, var(--vinho-escuro) 100%);
+            padding: 25px;
+            border-left: 5px solid var(--gold);
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: var(--cinza-medio);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--vinho);
+            color: var(--branco);
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        td {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--cinza-claro);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        tr:hover {
+            background-color: var(--cinza-claro);
+        }
+
+        .kpi-box {
+            background: linear-gradient(135deg, var(--vinho) 0%, var(--vinho-escuro) 100%);
+            color: var(--branco);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(114, 47, 55, 0.6);
+            transition: transform 0.3s;
+        }
+
+        .kpi-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .kpi-box h3 {
+            color: var(--branco);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .kpi-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+            color: var(--gold);
+        }
+
+        .kpi-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--vinho) 0%, var(--gold) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -46px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 4px solid var(--vinho);
+            box-shadow: 0 0 0 4px var(--preto);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--vinho);
+            color: var(--branco);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin: 5px 5px 5px 0;
+            font-weight: 500;
+        }
+
+        .alert {
+            background: linear-gradient(135deg, var(--cinza-medio) 0%, var(--cinza-escuro) 100%);
+            border-left: 5px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: var(--cinza-escuro);
+            color: var(--branco);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+            border-top: 3px solid var(--vinho);
+        }
+
+        footer p {
+            text-align: center;
+        }
+
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--cinza-claro);
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .kpi-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .back-button, .nav-grid {
+                display: none;
+            }
+
+            .content-section {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="https://zahil.com.br/wp-content/uploads/2023/04/Grupo-2.png" alt="Zahil Vinhos" class="logo">
+            </div>
+            <h1>Proposta de Estruturação de CRM e Automações</h1>
+            <p>Transformação Digital do Processo Comercial da Zahil Vinhos</p>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <section id="main-nav" class="nav-section">
+        <div class="container">
+            <div class="nav-grid">
+                <!-- Card 1: Diagnóstico -->
+                <div class="nav-card" onclick="showSection('diagnostico')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                    </svg>
+                    <h2>Diagnóstico</h2>
+                    <p>Análise do cenário atual, problemas identificados e oportunidades de melhoria</p>
+                </div>
+
+                <!-- Card 2: Funil de Vendas -->
+                <div class="nav-card" onclick="showSection('funil')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 2v2h18V2H3zm15 6H6v2h12V8zM9 14v2h6v-2H9zm-3 6h12v2H6v-2z"/>
+                    </svg>
+                    <h2>Funil de Vendas</h2>
+                    <p>Estruturação completa dos funis B2C e B2B com etapas e critérios definidos</p>
+                </div>
+
+                <!-- Card 3: Automações -->
+                <div class="nav-card" onclick="showSection('automacoes')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z"/>
+                    </svg>
+                    <h2>Automações</h2>
+                    <p>Réguas de comunicação e automações inteligentes no RD Station</p>
+                </div>
+
+                <!-- Card 4: KPIs -->
+                <div class="nav-card" onclick="showSection('kpis')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                    </svg>
+                    <h2>KPIs e Dashboard</h2>
+                    <p>Indicadores de performance e métricas para acompanhamento</p>
+                </div>
+
+                <!-- Card 5: Governança -->
+                <div class="nav-card" onclick="showSection('governanca')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                    <h2>Governança</h2>
+                    <p>Rituais comerciais, políticas de dados e estrutura de acompanhamento</p>
+                </div>
+
+                <!-- Card 6: RD Station -->
+                <div class="nav-card" onclick="showSection('rdstation')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
+                    </svg>
+                    <h2>RD Station</h2>
+                    <p>Configuração, campos customizados e melhores práticas na plataforma</p>
+                </div>
+
+                <!-- Card 7: Treinamento -->
+                <div class="nav-card" onclick="showSection('treinamento')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                    </svg>
+                    <h2>Treinamento</h2>
+                    <p>Capacitação do time e estratégias de adoção do CRM</p>
+                </div>
+
+                <!-- Card 8: Implementação -->
+                <div class="nav-card" onclick="showSection('implementacao')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    <h2>Implementação</h2>
+                    <p>Plano de 90 dias e cronograma detalhado de execução</p>
+                </div>
+
+                <!-- Card 9: Resultados -->
+                <div class="nav-card" onclick="showSection('resultados')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                    </svg>
+                    <h2>Resultados</h2>
+                    <p>ROI esperado, impactos projetados e benefícios do projeto</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    
+    <!-- Diagnóstico Section -->
+    <section id="diagnostico" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Diagnóstico do Cenário Atual</h2>
+
+            <div class="highlight">
+                <p><strong>Objetivo:</strong> Estruturar o CRM da Zahil Vinhos no RD Station, implementando processos comerciais padronizados, automações inteligentes e governança de dados para aumentar a eficiência do time de vendas e a conversão de leads em clientes.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>
+                        <svg style="width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; fill: var(--vinho);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        Problemas Identificados
+                    </h4>
+                    <ul>
+                        <li>Dados desatualizados no CRM</li>
+                        <li>Falta de histórico de interações</li>
+                        <li>Vendedores não registram atividades</li>
+                        <li>Oportunidades sem follow-up estruturado</li>
+                        <li>Comunicação reativa, não proativa</li>
+                        <li>Processos comerciais não padronizados</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>
+                        <svg style="width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; fill: var(--vinho);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        Impactos no Negócio
+                    </h4>
+                    <ul>
+                        <li>Perda de oportunidades de venda</li>
+                        <li>Baixa previsibilidade de receita</li>
+                        <li>Retrabalho e duplicação de esforços</li>
+                        <li>Experiência do cliente inconsistente</li>
+                        <li>Dificuldade em escalar operações</li>
+                        <li>Falta de visibilidade do pipeline</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>
+                        <svg style="width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; fill: var(--gold);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        Oportunidades
+                    </h4>
+                    <ul>
+                        <li>Aumentar conversão de leads em 25%</li>
+                        <li>Reduzir ciclo de vendas em 30%</li>
+                        <li>Melhorar retenção de clientes</li>
+                        <li>Automatizar tarefas operacionais</li>
+                        <li>Criar inteligência de dados</li>
+                        <li>Escalar operação comercial</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Contexto Atual da Zahil Vinhos</h3>
+                <p>A Zahil Vinhos, distribuidora de vinhos com atuação B2B e B2C, enfrenta desafios típicos de empresas em estágio inicial de maturidade de CRM. O time comercial possui baixa adesão à ferramenta, há poucas automações ativas e faltam processos padronizados para gestão do pipeline.</p>
+                <p>Esta proposta apresenta um plano completo de transformação do processo comercial através da estruturação do RD Station, implementação de automações inteligentes e criação de uma cultura orientada por dados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funil de Vendas Section -->
+    <section id="funil" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Estruturação do Funil de Vendas</h2>
+
+            <h3>Funil B2C (Consumidor Final)</h3>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etapa</th>
+                            <th>Descrição</th>
+                            <th>Critérios de Avanço</th>
+                            <th>Ações Automáticas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Lead</strong></td>
+                            <td>Cadastro inicial por site, e-commerce ou landing page</td>
+                            <td>Lead qualificado com interesse em vinhos</td>
+                            <td>E-mail de boas-vindas + SMS confirmação</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prospect</strong></td>
+                            <td>Demonstrou interesse específico (produto, promoção)</td>
+                            <td>Abriu e-mail ou clicou em oferta</td>
+                            <td>WhatsApp com recomendações personalizadas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negociação</strong></td>
+                            <td>Adicionou produto ao carrinho ou solicitou orçamento</td>
+                            <td>Iniciou processo de compra</td>
+                            <td>Lembrete de carrinho abandonado (24h)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cliente</strong></td>
+                            <td>Realizou primeira compra</td>
+                            <td>Pedido confirmado e pago</td>
+                            <td>E-mail de agradecimento + programa de fidelidade</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recorrente</strong></td>
+                            <td>Cliente com 2+ compras</td>
+                            <td>Segunda compra realizada</td>
+                            <td>Ofertas exclusivas mensais por e-mail</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Funil B2B (Restaurantes, Hotéis, Revendedores)</h3>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etapa</th>
+                            <th>Descrição</th>
+                            <th>Critérios de Avanço</th>
+                            <th>Ações do Vendedor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Lead</strong></td>
+                            <td>Empresa identificada como potencial cliente</td>
+                            <td>Contato qualificado pelo SDR</td>
+                            <td>Primeira ligação de qualificação</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Qualificação</strong></td>
+                            <td>Contato estabelecido, necessidade identificada</td>
+                            <td>Reunião agendada</td>
+                            <td>E-mail com apresentação institucional</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Proposta</strong></td>
+                            <td>Apresentação realizada, proposta enviada</td>
+                            <td>Cliente analisando proposta comercial</td>
+                            <td>Follow-up em 3 dias úteis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negociação</strong></td>
+                            <td>Cliente interessado, ajustes sendo negociados</td>
+                            <td>Termos comerciais sendo definidos</td>
+                            <td>Reunião de fechamento agendada</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fechamento</strong></td>
+                            <td>Contrato assinado, pedido realizado</td>
+                            <td>Primeira venda concluída</td>
+                            <td>Onboarding do cliente + CS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cliente Ativo</strong></td>
+                            <td>Cliente com pedidos recorrentes</td>
+                            <td>Pedidos regulares (mensal/trimestral)</td>
+                            <td>Reunião trimestral de relacionamento</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="highlight">
+                <h4>Campos Obrigatórios no CRM por Etapa</h4>
+                <ul>
+                    <li><strong>Lead:</strong> Nome, E-mail, Telefone, Origem</li>
+                    <li><strong>Qualificação:</strong> Segmento (B2C/B2B), Interesse (tipo de vinho), Ticket Estimado</li>
+                    <li><strong>Proposta:</strong> Data de Envio, Valor da Proposta, Produtos de Interesse</li>
+                    <li><strong>Negociação:</strong> Data Prevista de Fechamento, Motivo de Bloqueio (se houver)</li>
+                    <li><strong>Cliente:</strong> Data da Primeira Compra, Valor LTV, Frequência de Compra</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automações Section -->
+    <section id="automacoes" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Automações e Réguas de Comunicação</h2>
+
+            <h3>Automações B2C</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Régua de Boas-Vindas (Novos Leads)</h4>
+                    <p><span class="badge">E-mail</span> <span class="badge">WhatsApp</span></p>
+                    <ul>
+                        <li><strong>Dia 0:</strong> E-mail de boas-vindas com história da Zahil e catálogo digital</li>
+                        <li><strong>Dia 2:</strong> WhatsApp com cupom de primeira compra (10% OFF)</li>
+                        <li><strong>Dia 5:</strong> E-mail educacional: "Como escolher o vinho perfeito"</li>
+                        <li><strong>Dia 10:</strong> SMS com oferta relâmpago (24h)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Régua de Carrinho Abandonado</h4>
+                    <p><span class="badge">E-mail</span> <span class="badge">SMS</span></p>
+                    <ul>
+                        <li><strong>1 hora:</strong> E-mail automático "Seus vinhos estão te esperando"</li>
+                        <li><strong>24 horas:</strong> SMS com desconto progressivo (5% OFF)</li>
+                        <li><strong>72 horas:</strong> E-mail final com desconto aumentado (10% OFF)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Régua Pós-Compra</h4>
+                    <p><span class="badge">E-mail</span> <span class="badge">WhatsApp</span></p>
+                    <ul>
+                        <li><strong>Imediato:</strong> E-mail de confirmação de pedido com rastreio</li>
+                        <li><strong>Dia 3:</strong> WhatsApp perguntando se recebeu e gostou</li>
+                        <li><strong>Dia 7:</strong> E-mail solicitando avaliação + indicação de harmonização</li>
+                        <li><strong>Dia 30:</strong> E-mail com sugestões de recompra personalizada</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Régua de Reativação (Clientes Inativos)</h4>
+                    <p><span class="badge">E-mail</span> <span class="badge">WhatsApp</span></p>
+                    <ul>
+                        <li><strong>45 dias sem compra:</strong> E-mail "Sentimos sua falta" com novidades</li>
+                        <li><strong>60 dias:</strong> WhatsApp com oferta exclusiva de reativação</li>
+                        <li><strong>90 dias:</strong> E-mail final com pesquisa de satisfação</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Automações B2B</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Régua de Qualificação de Leads</h4>
+                    <p><span class="badge">E-mail</span> <span class="badge">Tarefa CRM</span></p>
+                    <ul>
+                        <li><strong>Dia 0:</strong> E-mail automático com apresentação institucional e portfólio B2B</li>
+                        <li><strong>Dia 1:</strong> Tarefa criada para vendedor realizar ligação de qualificação</li>
+                        <li><strong>Dia 3:</strong> Se sem contato, e-mail automático de follow-up</li>
+                        <li><strong>Dia 7:</strong> Nova tarefa para vendedor + WhatsApp Business</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Régua de Follow-up de Proposta</h4>
+                    <p><span class="badge">Tarefa CRM</span> <span class="badge">E-mail</span></p>
+                    <ul>
+                        <li><strong>Dia 3:</strong> Tarefa para vendedor fazer follow-up telefônico</li>
+                        <li><strong>Dia 5:</strong> E-mail automático "Alguma dúvida sobre a proposta?"</li>
+                        <li><strong>Dia 10:</strong> Tarefa para enviar nova proposta ajustada ou alternativa</li>
+                        <li><strong>Dia 15:</strong> E-mail com cases de sucesso e depoimentos</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Régua de Nutrição de Clientes Ativos</h4>
+                    <p><span class="badge">E-mail</span> <span class="badge">WhatsApp Business</span></p>
+                    <ul>
+                        <li><strong>Mensal:</strong> Newsletter com novos rótulos e tendências do mercado</li>
+                        <li><strong>Trimestral:</strong> Convite para degustação exclusiva ou evento</li>
+                        <li><strong>Semestral:</strong> Relatório de performance e oportunidades de crescimento</li>
+                        <li><strong>Anual:</strong> Revisão de contrato e planejamento para próximo ano</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Automações de Tarefas Internas</h3>
+            <div class="card">
+                <h4>Criação Automática de Tarefas no RD Station CRM</h4>
+                <ul>
+                    <li><strong>Lead novo B2B:</strong> Criar tarefa "Qualificar Lead" para SDR em 24h</li>
+                    <li><strong>Proposta enviada:</strong> Criar tarefa "Follow-up" para vendedor em 3 dias</li>
+                    <li><strong>Negociação parada há 7 dias:</strong> Criar tarefa "Reativar negociação"</li>
+                    <li><strong>Cliente sem pedido há 30 dias:</strong> Criar tarefa "Check-in com cliente"</li>
+                    <li><strong>Aniversário do cliente:</strong> Criar tarefa "Enviar presente/desconto" 7 dias antes</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Notificações e Alertas</h4>
+                <ul>
+                    <li>Notificar gestor quando deal > R$ 10.000 entra em negociação</li>
+                    <li>Alertar time quando cliente VIP não compra há 45 dias</li>
+                    <li>Notificar SDR quando lead qualificado não recebe contato em 48h</li>
+                    <li>Alertar vendedor quando tarefa vencida não foi concluída</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIs Section -->
+    <section id="kpis" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Indicadores de Performance (KPIs)</h2>
+
+            <h3>KPIs Comerciais Principais</h3>
+            <div class="grid">
+                <div class="kpi-box">
+                    <h3>Taxa de Conversão Lead → Cliente</h3>
+                    <div class="kpi-number">3-5%</div>
+                    <p class="kpi-label">Meta B2C</p>
+                </div>
+
+                <div class="kpi-box">
+                    <h3>Taxa de Conversão Lead → Cliente</h3>
+                    <div class="kpi-number">15-20%</div>
+                    <p class="kpi-label">Meta B2B</p>
+                </div>
+
+                <div class="kpi-box">
+                    <h3>Tempo Médio de Conversão</h3>
+                    <div class="kpi-number">7-10 dias</div>
+                    <p class="kpi-label">B2C</p>
+                </div>
+
+                <div class="kpi-box">
+                    <h3>Tempo Médio de Conversão</h3>
+                    <div class="kpi-number">30-45 dias</div>
+                    <p class="kpi-label">B2B</p>
+                </div>
+            </div>
+
+            <h3>Dashboard de Acompanhamento</h3>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicador</th>
+                            <th>Fórmula</th>
+                            <th>Frequência</th>
+                            <th>Meta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Volume de Leads</strong></td>
+                            <td>Total de leads gerados no período</td>
+                            <td>Diária</td>
+                            <td>200/mês (B2C) | 50/mês (B2B)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxa de Qualificação</strong></td>
+                            <td>(Leads Qualificados / Total Leads) × 100</td>
+                            <td>Semanal</td>
+                            <td>40-50%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxa de Conversão por Etapa</strong></td>
+                            <td>(Leads Etapa Atual / Leads Etapa Anterior) × 100</td>
+                            <td>Semanal</td>
+                            <td>Monitorar tendência</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ticket Médio</strong></td>
+                            <td>Receita Total / Número de Vendas</td>
+                            <td>Semanal</td>
+                            <td>R$ 300 (B2C) | R$ 5.000 (B2B)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Valor Pipeline</strong></td>
+                            <td>Soma de todas as oportunidades em negociação</td>
+                            <td>Diária</td>
+                            <td>3x meta mensal de vendas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxa de Win</strong></td>
+                            <td>(Deals Ganhos / Total Deals Fechados) × 100</td>
+                            <td>Mensal</td>
+                            <td>≥ 60%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ciclo de Vendas Médio</strong></td>
+                            <td>Tempo médio entre Lead e Cliente</td>
+                            <td>Mensal</td>
+                            <td>≤ 30 dias (B2B)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CAC (Custo de Aquisição)</strong></td>
+                            <td>Investimento Marketing / Novos Clientes</td>
+                            <td>Mensal</td>
+                            <td>≤ 30% do LTV</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LTV (Lifetime Value)</strong></td>
+                            <td>Ticket Médio × Frequência × Tempo de Vida</td>
+                            <td>Trimestral</td>
+                            <td>R$ 2.000 (B2C) | R$ 50.000 (B2B)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Churn Rate</strong></td>
+                            <td>(Clientes Perdidos / Total Clientes) × 100</td>
+                            <td>Mensal</td>
+                            <td>≤ 5%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxa de Recompra</strong></td>
+                            <td>(Clientes com 2+ compras / Total Clientes) × 100</td>
+                            <td>Mensal</td>
+                            <td>≥ 30%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NPS (Net Promoter Score)</strong></td>
+                            <td>% Promotores - % Detratores</td>
+                            <td>Trimestral</td>
+                            <td>≥ 50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>KPIs de Adoção do CRM</h3>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicador</th>
+                            <th>Descrição</th>
+                            <th>Meta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Taxa de Uso Diário</strong></td>
+                            <td>% do time comercial que acessa o CRM diariamente</td>
+                            <td>≥ 90%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Atualização de Oportunidades</strong></td>
+                            <td>% de oportunidades atualizadas nos últimos 7 dias</td>
+                            <td>≥ 85%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cadastro de Atividades</strong></td>
+                            <td>Número médio de atividades registradas por vendedor/dia</td>
+                            <td>≥ 10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Qualidade dos Dados</strong></td>
+                            <td>% de contatos com campos obrigatórios preenchidos</td>
+                            <td>≥ 95%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert">
+                <strong>Importante:</strong> Todos os KPIs devem ser configurados em um dashboard no RD Station Marketing ou integrado com ferramentas como Google Data Studio / Looker para visualização em tempo real pela liderança.
+            </div>
+        </div>
+    </section>
+
+    <!-- Governança Section -->
+    <section id="governanca" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Governança Comercial e Rituais</h2>
+
+            <h3>Estrutura de Rituais</h3>
+
+            <div class="card">
+                <h4>Daily Stand-up (Diário - 15 minutos)</h4>
+                <p><strong>Participantes:</strong> Time comercial completo</p>
+                <p><strong>Objetivo:</strong> Alinhar prioridades do dia e remover bloqueios</p>
+                <ul>
+                    <li>Cada vendedor compartilha: principais atividades do dia, deals em fechamento, bloqueios</li>
+                    <li>Revisar dashboard de pipeline do dia</li>
+                    <li>Identificar oportunidades que precisam de suporte imediato</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Revisão Semanal de Pipeline (Semanal - 60 minutos)</h4>
+                <p><strong>Participantes:</strong> Gerente comercial + Vendedores</p>
+                <p><strong>Objetivo:</strong> Analisar qualidade e velocidade do pipeline</p>
+                <ul>
+                    <li>Revisar todas as oportunidades em negociação</li>
+                    <li>Discutir estratégias de fechamento</li>
+                    <li>Identificar deals parados há mais de 7 dias</li>
+                    <li>Validar previsão de receita do mês</li>
+                    <li>Análise de conversão por etapa do funil</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Revisão Mensal de Resultados (Mensal - 90 minutos)</h4>
+                <p><strong>Participantes:</strong> Diretoria + Gerente comercial + Time comercial</p>
+                <p><strong>Objetivo:</strong> Avaliar performance e definir planos de ação</p>
+                <ul>
+                    <li>Apresentação de resultados vs. metas do mês</li>
+                    <li>Análise detalhada de KPIs comerciais</li>
+                    <li>Reconhecimento de top performers</li>
+                    <li>Identificação de gaps e oportunidades de melhoria</li>
+                    <li>Definição de prioridades para o próximo mês</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Treinamento e Desenvolvimento (Quinzenal - 60 minutos)</h4>
+                <p><strong>Participantes:</strong> Time comercial</p>
+                <p><strong>Objetivo:</strong> Capacitação contínua e melhores práticas</p>
+                <ul>
+                    <li>Treinamento de produtos (novos rótulos, harmonizações)</li>
+                    <li>Técnicas de vendas e negociação</li>
+                    <li>Uso avançado do CRM e automações</li>
+                    <li>Roleplays e simulações de atendimento</li>
+                    <li>Compartilhamento de cases de sucesso</li>
+                </ul>
+            </div>
+
+            <h3>Políticas de Governança de Dados</h3>
+            <div class="card">
+                <h4>Regras de Higienização de Dados</h4>
+                <ul>
+                    <li><strong>Duplicatas:</strong> Revisão quinzenal automática via RD Station para identificar e mesclar contatos duplicados</li>
+                    <li><strong>Dados Obrigatórios:</strong> Sistema não permite avanço de etapa sem preenchimento dos campos obrigatórios</li>
+                    <li><strong>Atualização de Status:</strong> Oportunidades sem atualização há 15 dias retornam automaticamente para etapa anterior</li>
+                    <li><strong>Limpeza de Inativos:</strong> Leads sem interação há 180 dias são movidos para segmento "Inativos" mensalmente</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Política de Propriedade de Leads</h4>
+                <ul>
+                    <li><strong>Distribuição:</strong> Leads B2B distribuídos por round-robin ou território geográfico</li>
+                    <li><strong>SLA de Contato:</strong> Primeiro contato deve ocorrer em até 24h após atribuição</li>
+                    <li><strong>Reassignação:</strong> Leads não contatados em 48h são redistribuídos automaticamente</li>
+                    <li><strong>Disputas:</strong> Gestor comercial é árbitro final em caso de conflitos</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- RD Station Section -->
+    <section id="rdstation" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Configuração do RD Station</h2>
+
+            <div class="card">
+                <h3>Configuração Inicial</h3>
+                <p>O RD Station Marketing + CRM será configurado para atender às necessidades específicas da Zahil Vinhos, com foco em:</p>
+                <ul>
+                    <li>Criação de campos customizados para segmentação B2C e B2B</li>
+                    <li>Configuração de funis de vendas com etapas definidas</li>
+                    <li>Integração com canais de comunicação (WhatsApp, SMS, E-mail)</li>
+                    <li>Configuração de automações e workflows</li>
+                    <li>Criação de dashboards e relatórios personalizados</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Campos Customizados Essenciais</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo</th>
+                            <th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Segmento</strong></td>
+                            <td>Lista (B2C / B2B)</td>
+                            <td>Separar leads por tipo de cliente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interesse</strong></td>
+                            <td>Lista múltipla (Tintos / Brancos / Espumantes / etc.)</td>
+                            <td>Personalizar recomendações</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ticket Estimado</strong></td>
+                            <td>Número</td>
+                            <td>Priorizar oportunidades</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Origem do Lead</strong></td>
+                            <td>Lista (Site / Instagram / Facebook / Indicação / etc.)</td>
+                            <td>Medir ROI dos canais</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tipo de Estabelecimento</strong></td>
+                            <td>Lista (Restaurante / Hotel / Revendedor / Outro)</td>
+                            <td>Segmentar B2B</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frequência de Compra</strong></td>
+                            <td>Lista (Semanal / Mensal / Trimestral / Anual)</td>
+                            <td>Identificar padrões</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status VIP</strong></td>
+                            <td>Checkbox</td>
+                            <td>Priorizar atendimento</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Integrações Necessárias</h3>
+                <ul>
+                    <li><strong>WhatsApp Business API:</strong> Para automações de mensagens e comunicação direta</li>
+                    <li><strong>SMS:</strong> Para comunicações urgentes e lembretes</li>
+                    <li><strong>E-commerce:</strong> Integração com loja online para sincronização de pedidos</li>
+                    <li><strong>Google Analytics:</strong> Para tracking de origem de leads</li>
+                    <li><strong>Facebook/Instagram Ads:</strong> Para captura automática de leads de campanhas</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h4>Melhores Práticas no RD Station</h4>
+                <ul>
+                    <li>Sempre validar dados antes de importações massivas</li>
+                    <li>Criar tags claras e organizadas por categorias</li>
+                    <li>Utilizar filtros salvos para segmentações recorrentes</li>
+                    <li>Configurar permissões adequadas por nível de usuário</li>
+                    <li>Realizar backup regular de dados importantes</li>
+                    <li>Testar automações em ambiente de homologação antes de ativar</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treinamento Section -->
+    <section id="treinamento" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Capacitação e Adoção do Time</h2>
+
+            <h3>Programa de Treinamento</h3>
+
+            <div class="card">
+                <h4>Módulo 1: Fundamentos do CRM (4 horas)</h4>
+                <ul>
+                    <li>Por que usar o CRM: benefícios para vendedor e empresa</li>
+                    <li>Navegação na plataforma RD Station</li>
+                    <li>Cadastro e atualização de contatos</li>
+                    <li>Gestão de oportunidades e movimentação no funil</li>
+                    <li>Registro de atividades (ligações, e-mails, reuniões)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Módulo 2: Processos Comerciais (3 horas)</h4>
+                <ul>
+                    <li>Funil de vendas B2C: etapas, critérios, ações esperadas</li>
+                    <li>Funil de vendas B2B: processo completo de qualificação a fechamento</li>
+                    <li>Como as automações funcionam e como aproveitá-las</li>
+                    <li>Políticas de governança: prazos, obrigatoriedades, melhores práticas</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Módulo 3: Recursos Avançados (2 horas)</h4>
+                <ul>
+                    <li>Uso de filtros e segmentações</li>
+                    <li>Criação de relatórios personalizados</li>
+                    <li>Integração com WhatsApp Business e e-mail</li>
+                    <li>Dicas de produtividade e atalhos</li>
+                </ul>
+            </div>
+
+            <h3>Estratégias de Adoção</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>
+                        <svg style="width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; fill: var(--gold);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        Incentivos Positivos
+                    </h4>
+                    <ul>
+                        <li>Gamificação: ranking de vendedores por uso do CRM</li>
+                        <li>Reconhecimento público de boas práticas</li>
+                        <li>Bonificação por atingimento de metas de adoção</li>
+                        <li>Certificação interna "CRM Expert"</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>
+                        <svg style="width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; fill: var(--vinho);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                        Suporte Contínuo
+                    </h4>
+                    <ul>
+                        <li>Canal dedicado no WhatsApp para dúvidas</li>
+                        <li>Office hours semanais de suporte</li>
+                        <li>Documentação acessível (wiki interna)</li>
+                        <li>Vídeos tutoriais de processos frequentes</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>
+                        <svg style="width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; fill: var(--vinho-claro);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                        </svg>
+                        Monitoramento de Adoção
+                    </h4>
+                    <ul>
+                        <li>Dashboard de uso individual por vendedor</li>
+                        <li>Acompanhamento semanal com baixa adoção</li>
+                        <li>Revisão mensal de qualidade de dados</li>
+                        <li>Feedback loops para melhoria contínua</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h4>Gestão de Resistências</h4>
+                <p>É natural que haja resistência inicial à adoção do CRM. As estratégias para mitigar incluem:</p>
+                <ul>
+                    <li>Envolver o time desde o início no desenho dos processos</li>
+                    <li>Demonstrar como o CRM facilita o trabalho do vendedor, não aumenta burocracia</li>
+                    <li>Criar champions (defensores) do CRM dentro do time</li>
+                    <li>Ter suporte executivo visível e ativo da liderança</li>
+                    <li>Começar simples e evoluir gradualmente</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementação Section -->
+    <section id="implementacao" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Plano de Implementação</h2>
+
+            <h3>Cronograma de 90 Dias</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Fase 1: Fundação (Dias 1-30)</h4>
+                    <p><span class="badge">Semanas 1-4</span></p>
+                    <ul>
+                        <li><strong>Semana 1-2:</strong> Auditoria completa do RD Station atual, mapeamento de processos atuais, definição de campos customizados</li>
+                        <li><strong>Semana 3:</strong> Configuração dos funis B2C e B2B, criação de campos obrigatórios, definição de etapas e critérios</li>
+                        <li><strong>Semana 4:</strong> Limpeza e organização da base de contatos, remoção de duplicatas, atualização de dados</li>
+                    </ul>
+                    <p><strong>Entregáveis:</strong> Funis configurados, base limpa, documentação inicial</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Fase 2: Automações (Dias 31-60)</h4>
+                    <p><span class="badge">Semanas 5-8</span></p>
+                    <ul>
+                        <li><strong>Semana 5:</strong> Criação de réguas de comunicação B2C (boas-vindas, carrinho abandonado, pós-compra)</li>
+                        <li><strong>Semana 6:</strong> Criação de réguas de comunicação B2B (qualificação, follow-up, nutrição)</li>
+                        <li><strong>Semana 7:</strong> Implementação de automações de tarefas internas e notificações</li>
+                        <li><strong>Semana 8:</strong> Testes de todas as automações, ajustes e validação</li>
+                    </ul>
+                    <p><strong>Entregáveis:</strong> 8 réguas de comunicação ativas, automações de tarefas funcionando</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Fase 3: Capacitação e Go-Live (Dias 61-90)</h4>
+                    <p><span class="badge">Semanas 9-12</span></p>
+                    <ul>
+                        <li><strong>Semana 9:</strong> Treinamento do time comercial (uso do CRM, processos, boas práticas)</li>
+                        <li><strong>Semana 10:</strong> Criação de dashboards e relatórios, configuração de KPIs no RD Station</li>
+                        <li><strong>Semana 11:</strong> Go-live oficial com acompanhamento diário intensivo</li>
+                        <li><strong>Semana 12:</strong> Ajustes finais, coleta de feedback, otimizações iniciais</li>
+                    </ul>
+                    <p><strong>Entregáveis:</strong> Time treinado, dashboards ativos, sistema 100% operacional</p>
+                </div>
+            </div>
+
+            <h3>Quick Wins (Resultados Rápidos - Primeiros 30 Dias)</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Implementação Imediata</h4>
+                    <ul>
+                        <li>E-mail de boas-vindas automatizado</li>
+                        <li>Régua de carrinho abandonado</li>
+                        <li>Tarefas automáticas de follow-up</li>
+                        <li>Dashboard básico de pipeline</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Impacto Esperado</h4>
+                    <ul>
+                        <li>+15% na conversão de carrinho</li>
+                        <li>+20% em follow-ups realizados</li>
+                        <li>+30% visibilidade de pipeline</li>
+                        <li>Redução de 40% em tarefas manuais</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Recursos Necessários</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Descrição</th>
+                            <th>Valor Estimado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>RD Station Marketing + CRM</strong></td>
+                            <td>Licenças anuais (plano adequado ao volume)</td>
+                            <td>R$ 8.000 - R$ 15.000/ano</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consultoria de Implementação</strong></td>
+                            <td>Auditoria, configuração, automações, treinamento</td>
+                            <td>R$ 12.000 - R$ 20.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Integração WhatsApp Business API</strong></td>
+                            <td>Se necessário para automações avançadas</td>
+                            <td>R$ 1.500 - R$ 3.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Criação de Conteúdo</strong></td>
+                            <td>Templates de e-mail, SMS, materiais educativos</td>
+                            <td>R$ 2.500 - R$ 5.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 20px;"><strong>Total Estimado:</strong> R$ 25.000 - R$ 46.000 (investimento inicial + primeiro ano)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados Section -->
+    <section id="resultados" class="content-section">
+        <div class="container">
+            <button class="back-button" onclick="showNav()">
+                <svg class="back-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Voltar ao Menu
+            </button>
+
+            <h2>Resultados Esperados</h2>
+
+            <h3>Projeção de Impacto (12 meses)</h3>
+
+            <div class="grid">
+                <div class="kpi-box">
+                    <h3>Aumento na Conversão</h3>
+                    <div class="kpi-number">+25%</div>
+                    <p class="kpi-label">Lead para Cliente</p>
+                </div>
+
+                <div class="kpi-box">
+                    <h3>Redução no Ciclo</h3>
+                    <div class="kpi-number">-30%</div>
+                    <p class="kpi-label">Tempo de Vendas</p>
+                </div>
+
+                <div class="kpi-box">
+                    <h3>Aumento de Produtividade</h3>
+                    <div class="kpi-number">+40%</div>
+                    <p class="kpi-label">Atividades por Vendedor</p>
+                </div>
+
+                <div class="kpi-box">
+                    <h3>Incremento de Receita</h3>
+                    <div class="kpi-number">+35%</div>
+                    <p class="kpi-label">Crescimento Anual</p>
+                </div>
+            </div>
+
+            <h3>Impactos por Área</h3>
+
+            <div class="card">
+                <h4>Time Comercial</h4>
+                <ul>
+                    <li>Mais tempo focado em vendas, menos tempo em tarefas administrativas</li>
+                    <li>Visibilidade clara de pipeline e prioridades</li>
+                    <li>Follow-ups automatizados garantem que nenhuma oportunidade seja perdida</li>
+                    <li>Acesso a histórico completo de interações com clientes</li>
+                    <li>Maior previsibilidade de comissionamento</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Gestão Comercial</h4>
+                <ul>
+                    <li>Visão em tempo real de todo o pipeline e performance individual</li>
+                    <li>Dados confiáveis para tomada de decisão</li>
+                    <li>Capacidade de prever receita com maior precisão</li>
+                    <li>Identificação rápida de gargalos e oportunidades</li>
+                    <li>Coaching baseado em dados concretos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Marketing</h4>
+                <ul>
+                    <li>Rastreabilidade completa de ROI das campanhas</li>
+                    <li>Segmentação precisa para comunicações personalizadas</li>
+                    <li>Automações que escalam o relacionamento com leads</li>
+                    <li>Feedback direto sobre qualidade dos leads gerados</li>
+                    <li>Integração total entre marketing e vendas</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Experiência do Cliente</h4>
+                <ul>
+                    <li>Comunicação mais relevante e personalizada</li>
+                    <li>Respostas mais rápidas e consistentes</li>
+                    <li>Jornada de compra mais fluida</li>
+                    <li>Relacionamento proativo, não apenas reativo</li>
+                    <li>Maior percepção de valor e profissionalismo</li>
+                </ul>
+            </div>
+
+            <h3>ROI Estimado</h3>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Cenário Atual</th>
+                            <th>Cenário Projetado (12m)</th>
+                            <th>Ganho</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Conversão Lead → Cliente (B2C)</strong></td>
+                            <td>2%</td>
+                            <td>4%</td>
+                            <td>+100%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conversão Lead → Cliente (B2B)</strong></td>
+                            <td>10%</td>
+                            <td>18%</td>
+                            <td>+80%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ticket Médio B2C</strong></td>
+                            <td>R$ 250</td>
+                            <td>R$ 320</td>
+                            <td>+28%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ticket Médio B2B</strong></td>
+                            <td>R$ 4.000</td>
+                            <td>R$ 5.500</td>
+                            <td>+37%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxa de Recompra</strong></td>
+                            <td>15%</td>
+                            <td>35%</td>
+                            <td>+133%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ciclo de Vendas B2B</strong></td>
+                            <td>45 dias</td>
+                            <td>30 dias</td>
+                            <td>-33%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="highlight">
+                <h4>Projeção Financeira Simplificada</h4>
+                <p>Considerando investimento em implementação e operação do CRM vs. ganhos em conversão e produtividade:</p>
+                <ul>
+                    <li><strong>Investimento estimado:</strong> R$ 25.000 - R$ 46.000 (implementação + licenças anuais)</li>
+                    <li><strong>Retorno projetado em 12 meses:</strong> R$ 150.000 - R$ 300.000 (aumento de receita)</li>
+                    <li><strong>ROI esperado:</strong> 600% - 1.200% no primeiro ano</li>
+                    <li><strong>Payback:</strong> 2-3 meses</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>Proposta de Estruturação de CRM e Automações</strong></p>
+            <p>Zahil Vinhos | Fevereiro 2026</p>
+            <p class="signature">Proposta elaborada por Breno Souto</p>
+            <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">Este documento é confidencial e destinado exclusivamente à Zahil Vinhos.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Hide main navigation
+            document.getElementById('main-nav').style.display = 'none';
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showNav() {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show main navigation
+            document.getElementById('main-nav').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
